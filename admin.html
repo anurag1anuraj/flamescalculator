@@ -47,6 +47,10 @@
               <button type="button" data-command="bold" title="Bold"><strong>B</strong></button>
               <button type="button" data-command="italic" title="Italic"><em>I</em></button>
               <button type="button" data-command="underline" title="Underline"><u>U</u></button>
+              <button type="button" data-command="justifyLeft" title="Align left">⇤</button>
+              <button type="button" data-command="justifyCenter" title="Align center">↔</button>
+              <button type="button" data-command="justifyRight" title="Align right">⇥</button>
+              <button type="button" data-command="justifyFull" title="Justify">☰</button>
               <button type="button" id="insert-link" title="Insert link">🔗</button>
               <button type="button" id="insert-quote" title="Quote">❝</button>
               <button type="button" id="insert-code" title="Code block">&lt;/&gt;</button>
@@ -71,6 +75,8 @@
           <label>Category <span class="field-muted">(Select a category your blog belongs to)</span><select id="post-category" required>
             <option>Technology</option><option>Mystery</option><option>Horror</option><option>True Stories</option><option>Science</option><option>History</option><option>Interesting Facts</option><option>Other</option><option>Research</option><option>Business</option><option>Games</option><option>News</option><option>Products</option><option>Vehicle</option><option>Actor</option><option>Book</option>
           </select></label>
+          <label>Author / Guest Writer <span class="field-muted">(Name shown below the article title)</span><input id="post-author" type="text" maxlength="80" placeholder="e.g. Anurag A"></label>
+          <label>Author Designation <span class="field-muted">(Optional)</span><input id="post-author-role" type="text" maxlength="100" placeholder="e.g. Guest Writer"></label>
           <label>Date <span class="field-muted">(Article date)</span><input id="post-date" type="date"></label>
           <label>Cover Image <span class="field-muted">(Cover image URL)</span><input id="post-image" type="url" placeholder="https://example.com/cover.jpg"></label>
           <div class="cover-preview" id="cover-preview"><span>▧</span><small>Cover image preview</small></div>

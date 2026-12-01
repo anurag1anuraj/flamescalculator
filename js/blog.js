@@ -146,12 +146,17 @@ if (!slug) {
       let jsonLd = document.querySelector('#article-jsonld');
       if (!jsonLd) { jsonLd = document.createElement('script'); jsonLd.id = 'article-jsonld'; jsonLd.type = 'application/ld+json'; document.head.appendChild(jsonLd); }
       jsonLd.textContent = JSON.stringify(structuredData);
-      const image = found.imageUrl ? `<img class="article-cover" src="${escapeHtml(found.imageUrl)}" alt="${escapeHtml(found.title)}" loading="eager">` : "";
+      const image = found.imageUrl && found.imageUrl.trim() ? `<img class="article-cover" src="${escapeHtml(found.imageUrl)}" alt="${escapeHtml(found.title)}" loading="eager">` : "";
+      const authorName = found.author || "Flames Editorial";
+      const authorRole = found.authorRole || (found.author ? "Guest Writer" : "Editorial Team");
+      const plainArticleText = (found.contentHtml || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ");
+      const readingMinutes = Math.max(1, Math.ceil(plainArticleText.trim().split(/\s+/).filter(Boolean).length / 220));
       root.innerHTML = `<header class="article-header">
-        <div class="post-meta"><span class="category-tag">${escapeHtml(found.category || "Other")}</span><span>${escapeHtml(formatDate(found.createdAt))}</span></div>
+        <div class="article-date">${escapeHtml(formatDate(found.createdAt))} · ${readingMinutes} MIN READ</div>
         <h1>${escapeHtml(found.title)}</h1>
         ${found.excerpt ? `<p class="article-excerpt">${escapeHtml(found.excerpt)}</p>` : ""}
-      </header>${image}<article class="article-content" style="background:${escapeHtml(found.contentBackground || "#ffffff")};padding:18px;border-radius:12px">${safeArticleHtml(found.contentHtml || "")}</article>`;
+        <div class="article-author"><span class="author-avatar" aria-hidden="true">${escapeHtml(authorName.trim().charAt(0).toUpperCase())}</span><span class="author-copy"><strong>${escapeHtml(authorName)}</strong><small>${escapeHtml(authorRole)}</small></span></div>
+      </header>${image}<article class="article-content">${safeArticleHtml(found.contentHtml || "")}</article>`;
       const articleBody = root.querySelector(".article-content");
       articleBody.querySelectorAll("table").forEach((table) => {
         if (table.parentElement?.classList.contains("article-table-wrap")) return;

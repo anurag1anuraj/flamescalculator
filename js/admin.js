@@ -124,6 +124,8 @@ postList.addEventListener("click", async (event) => {
     document.querySelector("#post-status").value = post.status || "draft";
     document.querySelector("#post-image").value = post.imageUrl || "";
     document.querySelector("#post-excerpt").value = post.excerpt || "";
+    document.querySelector("#post-author").value = post.author || "";
+    document.querySelector("#post-author-role").value = post.authorRole || "";
     contentEditor.innerHTML = post.contentHtml || "";
     // Rebuild graph canvases when reopening saved drafts/articles in the editor.
     // Canvas pixels are not stored in HTML, but the chart's data-* attributes are.
@@ -166,6 +168,8 @@ postForm.addEventListener("submit", async (event) => {
   const status = document.querySelector("#post-status").value;
   const imageUrl = document.querySelector("#post-image").value.trim();
   const excerpt = document.querySelector("#post-excerpt").value.trim();
+  const author = document.querySelector("#post-author").value.trim();
+  const authorRole = document.querySelector("#post-author-role").value.trim();
   const contentHtml = contentEditor.innerHTML.trim();
   const contentBackground = document.querySelector("#editor-bg-color").value;
   const contentText = plainTextFromHtml(contentHtml);
@@ -187,7 +191,7 @@ postForm.addEventListener("submit", async (event) => {
     return;
   }
   const data = {
-    title, slug: cleanSlug, category, status, imageUrl, excerpt, contentHtml, contentBackground,
+    title, slug: cleanSlug, category, status, imageUrl, excerpt, author, authorRole, contentHtml, contentBackground,
     updatedAt: serverTimestamp()
   };
   message(postMessage, "Saving article…");
@@ -679,7 +683,11 @@ document.querySelector("#preview-post").addEventListener("click", () => {
     return;
   }
   const contentBackground = document.querySelector("#editor-bg-color").value;
-  preview.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} — Flames preview</title><link rel="stylesheet" href="${new URL("css/style.css", location.href).href}"></head><body><main class="article-main"><p class="preview-note">Preview only — not published</p><header class="article-header"><h1>${escapeHtml(title)}</h1><p class="article-excerpt">${escapeHtml(excerpt)}</p></header><article class="article-content" style="background:${contentBackground};padding:18px;border-radius:12px">${content}</article></main></body></html>`);
+  const author = document.querySelector("#post-author").value.trim() || "Flames Editorial";
+  const authorRole = document.querySelector("#post-author-role").value.trim();
+  const coverUrl = document.querySelector("#post-image").value.trim();
+  const cover = coverUrl ? `<img class="article-cover" src="${escapeHtml(coverUrl)}" alt="${escapeHtml(title)}">` : "";
+  preview.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} — Flames preview</title><link rel="stylesheet" href="${new URL("css/style.css", location.href).href}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet"></head><body><main class="article-main"><p class="preview-note">Preview only — not published</p><header class="article-header"><h1>${escapeHtml(title)}</h1><p class="article-excerpt">${escapeHtml(excerpt)}</p><div class="article-author"><strong>${escapeHtml(author)}</strong>${authorRole ? `<span>${escapeHtml(authorRole)}</span>` : ""}</div></header>${cover}<article class="article-content" style="background:${contentBackground};padding:18px;border-radius:12px">${content}</article></main></body></html>`);
   preview.document.close();
 });
 
