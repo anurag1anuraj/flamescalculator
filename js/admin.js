@@ -275,6 +275,47 @@ editorBgColor.addEventListener("input", () => {
   contentEditor.style.backgroundColor = editorBgColor.value;
 });
 
+// Apply formatting only to the currently selected text, preserving the saved range.
+const selectedTextColor = document.querySelector("#selected-text-color");
+const selectedTextBg = document.querySelector("#selected-text-bg");
+const selectedTextSize = document.querySelector("#selected-text-size");
+[selectedTextColor, selectedTextBg, selectedTextSize].forEach((control) => {
+  control.addEventListener("mousedown", rememberEditorRange);
+});
+selectedTextColor.addEventListener("input", () => {
+  restoreEditorRange();
+  document.execCommand("foreColor", false, selectedTextColor.value);
+  rememberEditorRange();
+});
+selectedTextBg.addEventListener("input", () => {
+  restoreEditorRange();
+  document.execCommand("hiliteColor", false, selectedTextBg.value);
+  rememberEditorRange();
+});
+selectedTextSize.addEventListener("change", () => {
+  const size = selectedTextSize.value;
+  if (!size) return;
+  restoreEditorRange();
+  const selection = window.getSelection();
+  if (!selection || !selection.rangeCount || selection.isCollapsed) {
+    message(postMessage, "Select the text you want to resize first.", true);
+    selectedTextSize.value = "";
+    return;
+  }
+  const range = selection.getRangeAt(0);
+  if (!contentEditor.contains(range.commonAncestorContainer)) return;
+  const span = document.createElement("span");
+  span.style.fontSize = size;
+  try { range.surroundContents(span); }
+  catch (_) { span.appendChild(range.extractContents()); range.insertNode(span); }
+  const after = document.createRange();
+  after.selectNodeContents(span);
+  selection.removeAllRanges();
+  selection.addRange(after);
+  editorRange = after.cloneRange();
+  selectedTextSize.value = "";
+});
+
 function selectedCodeBlock() {
   const selection = window.getSelection();
   const range = editorRange || (selection.rangeCount ? selection.getRangeAt(0) : null);

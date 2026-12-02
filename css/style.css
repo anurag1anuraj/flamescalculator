@@ -2894,3 +2894,41 @@ button {
   .article-content { font-size: 14px; line-height: 1.85; }
   .article-content h2 { font-size: 1.5rem; }
 }
+
+/* Homepage — Latest Blog (full newest article, editorial layout) */
+.latest-blog { background: #fbfaf7; border-top: 1px solid #eeeeeb; border-bottom: 1px solid #eeeeeb; padding: clamp(48px, 7vw, 96px) clamp(20px, 4vw, 58px); }
+.latest-blog[hidden] { display: none; }
+.latest-inner { max-width: 980px; margin: 0 auto; }
+.latest-label { display: flex; align-items: center; gap: 18px; margin-bottom: clamp(28px, 4vw, 48px); }
+.latest-label .eyebrow { margin: 0; white-space: nowrap; color: #5f6b2b; }
+.latest-rule { flex: 1; height: 1px; background: #dcdcd2; }
+.latest-header { text-align: center; max-width: 820px; margin: 0 auto clamp(28px, 4vw, 44px); }
+.latest-meta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 18px; margin-bottom: 22px; font: 600 .72rem/1.4 'DM Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #8a8d84; }
+.latest-category { padding: 5px 12px; border-radius: 999px; background: #d8f36a; color: #20221f; }
+.latest-title { margin: 0 0 20px; font: 500 clamp(2rem, 5.2vw, 3.6rem)/1.14 Lora, Georgia, serif; letter-spacing: -.035em; color: #171717; overflow-wrap: break-word; }
+.latest-deck { max-width: 680px; margin: 0 auto 26px; font: 400 clamp(1rem, 1.7vw, 1.2rem)/1.7 'DM Sans', sans-serif; color: #5f625b; }
+.latest-byline { display: inline-flex; align-items: center; gap: 12px; text-align: left; font-family: 'DM Sans', sans-serif; }
+.latest-byline .author-avatar { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #e8eee0; color: #43532a; font-weight: 700; }
+.latest-byline strong { display: block; font-size: .85rem; color: #20221f; }
+.latest-byline small { display: block; font-size: .72rem; color: #8a8d84; }
+.latest-cover { margin: 0 0 clamp(32px, 5vw, 56px); }
+.latest-cover img { display: block; width: 100%; max-height: 560px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+.latest-body.article-content { max-width: 720px; margin: 0 auto; font-size: clamp(1rem, 1.5vw, 1.1rem); line-height: 1.9; min-width: 0; }
+.latest-body.article-content::after { content: ""; display: block; clear: both; }
+.latest-body iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 6px; margin: 1.6em 0; }
+.latest-body ul, .latest-body ol { padding-left: 1.5em; margin: 0 0 1.45em; }
+.latest-body li { margin-bottom: .4em; }
+.latest-body hr { border: 0; border-top: 1px solid #dcdcd2; margin: 2em 0; }
+.latest-body .article-table-wrap { border: 1px solid #e3e3da; }
+.latest-body .article-interactive-chart { box-shadow: 0 0 0 1px #e3e3da; }
+@media (max-width: 640px) {
+  .latest-blog { padding: 40px 16px 56px; }
+  .latest-label { margin-bottom: 26px; }
+  .latest-cover img { aspect-ratio: 4 / 3; border-radius: 4px; }
+  .latest-body.article-content { font-size: 1rem; line-height: 1.8; }
+}
+
+/* Homepage editorial typography refinements (scoped to the homepage only) */
+.Flames-travel-style .section-heading h2,
+.Flames-travel-style .discover-copy h2 { font-family: Lora, Georgia, serif; font-weight: 500; letter-spacing: -.03em; }
+.Flames-travel-style .article-card-body h3 { font-family: Lora, Georgia, serif; font-weight: 500; letter-spacing: -.015em; }

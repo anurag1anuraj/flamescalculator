@@ -24,9 +24,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Lora:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=G-984837DXV6"></script>
@@ -109,6 +110,13 @@
         </div>
         <p id="empty-state" class="empty-state hidden">No articles found. Try another topic or search term.</p>
         <div class="pagination" id="pagination" aria-label="Article pages"></div>
+      </section>
+
+      <section class="latest-blog" id="latest-blog" aria-label="Latest blog" hidden>
+        <div class="latest-inner">
+          <div class="latest-label"><p class="eyebrow">LATEST BLOG</p><span class="latest-rule"></span></div>
+          <div id="latest-blog-content"></div>
+        </div>
       </section>
 
       <section class="discover-band" id="topics-list">
