@@ -2932,3 +2932,251 @@ button {
 .Flames-travel-style .section-heading h2,
 .Flames-travel-style .discover-copy h2 { font-family: Lora, Georgia, serif; font-weight: 500; letter-spacing: -.03em; }
 .Flames-travel-style .article-card-body h3 { font-family: Lora, Georgia, serif; font-weight: 500; letter-spacing: -.015em; }
+
+
+/* Clean white editorial article layout — reference-inspired */
+body:has(.article-main) {
+  background: #fff;
+  color: #171717;
+}
+.article-site-header {
+  width: min(100% - 48px, 1040px);
+  max-width: 1040px;
+  min-height: 66px;
+  margin: 0 auto;
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border: 0;
+  box-shadow: none;
+}
+.article-site-header .site-brand { text-decoration: none; }
+.article-site-header .brand-mark {
+  background: transparent;
+  color: #171717;
+  font-size: 1.45rem;
+}
+.article-site-header .site-brand > span:last-child {
+  color: #171717;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.article-site-header .site-brand small { color: #777; }
+.article-nav { display: flex; gap: 26px; align-items: center; }
+.article-nav a {
+  color: #333;
+  font: 500 12px/1.4 Inter, sans-serif;
+  text-decoration: none;
+}
+.article-nav a:hover { color: #000; }
+.article-site-header .menu-toggle { display: none; }
+.article-main {
+  width: min(100% - 48px, 760px);
+  max-width: 760px;
+  min-height: 65vh;
+  margin: 0 auto;
+  padding: 20px 0 90px;
+}
+.article-main .back-link {
+  display: inline-block;
+  margin: 0 0 26px;
+  padding: 5px 10px;
+  border: 1px solid #e7e7e7;
+  border-radius: 4px;
+  color: #555;
+  background: #fafafa;
+  font: 400 11px/1.4 Inter, sans-serif;
+  text-decoration: none;
+}
+.article-main .article-header {
+  max-width: 100%;
+  margin: 0 0 22px;
+  text-align: left;
+}
+.article-main .article-date {
+  margin: 0 0 12px;
+  color: #888;
+  font: 400 11px/1.5 Inter, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.article-main .article-header h1 {
+  max-width: 720px;
+  margin: 0 0 13px;
+  color: #171717;
+  font: 500 clamp(2rem, 4.2vw, 2.75rem)/1.12 Inter, Arial, sans-serif;
+  letter-spacing: -.045em;
+  text-align: left;
+}
+.article-main .article-excerpt {
+  max-width: 680px;
+  margin: 0 0 17px;
+  color: #686868;
+  font: 400 14px/1.65 Inter, sans-serif;
+  text-align: left;
+}
+.article-main .article-author {
+  justify-content: flex-start;
+  margin: 0;
+  gap: 9px;
+}
+.article-main .article-author .author-avatar {
+  width: 25px;
+  height: 25px;
+  background: #ededed;
+  color: #444;
+  font-size: 11px;
+}
+.article-main .article-author strong { color: #555; font-size: 10px; }
+.article-main .article-author small { color: #888; font-size: 9px; }
+.article-main .article-cover {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 5px;
+  margin: 0 auto 22px;
+}
+.article-main .article-content {
+  max-width: 100%;
+  margin: 0;
+  padding: 0 !important;
+  color: #454545;
+  background: transparent !important;
+  border: 0;
+  border-radius: 0 !important;
+  font: 400 13px/1.75 Inter, Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+.article-main .article-content h2 {
+  margin: 28px 0 10px;
+  color: #171717;
+  font: 500 clamp(1.35rem, 2.8vw, 1.65rem)/1.25 Inter, Arial, sans-serif;
+  letter-spacing: -.035em;
+}
+.article-main .article-content h3 {
+  margin: 23px 0 9px;
+  color: #222;
+  font: 600 1.12rem/1.35 Inter, Arial, sans-serif;
+}
+.article-main .article-content p { margin: 0 0 13px; }
+.article-main .article-content img { border-radius: 4px; }
+.article-main .article-content blockquote {
+  background: #f7f7f7;
+  border-left: 3px solid #d5d5d5;
+  color: #555;
+}
+.article-main .article-content a { color: #333; }
+.article-main .article-content table { font-size: 12px; }
+.article-main .article-content iframe { border-radius: 5px; }
+
+/* The homepage's latest-post preview uses the same white article treatment */
+.latest-blog {
+  background: #fff;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  padding: clamp(42px, 6vw, 72px) 24px;
+}
+.latest-inner { max-width: 760px; margin: 0 auto; }
+.latest-label { display: none; }
+.latest-header {
+  max-width: 100%;
+  margin: 0 0 22px;
+  text-align: left;
+}
+.latest-meta {
+  justify-content: flex-start;
+  gap: 8px 14px;
+  margin: 0 0 12px;
+  color: #888;
+  font: 400 11px/1.5 Inter, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.latest-category {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #777;
+}
+.latest-title {
+  max-width: 720px;
+  margin: 0 0 13px;
+  color: #171717;
+  font: 500 clamp(2rem, 4.2vw, 2.75rem)/1.12 Inter, Arial, sans-serif;
+  letter-spacing: -.045em;
+  text-align: left;
+}
+.latest-deck {
+  max-width: 680px;
+  margin: 0 0 17px;
+  color: #686868;
+  font: 400 14px/1.65 Inter, sans-serif;
+}
+.latest-byline { gap: 9px; }
+.latest-byline .author-avatar {
+  width: 25px;
+  height: 25px;
+  background: #ededed;
+  color: #444;
+  font-size: 11px;
+}
+.latest-byline strong { color: #555; font-size: 10px; }
+.latest-byline small { color: #888; font-size: 9px; }
+.latest-cover { margin: 0 0 22px; }
+.latest-cover img {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.latest-body.article-content {
+  max-width: 100%;
+  margin: 0;
+  color: #454545;
+  font: 400 13px/1.75 Inter, Arial, sans-serif;
+}
+.latest-body.article-content h2 {
+  margin: 28px 0 10px;
+  color: #171717;
+  font: 500 clamp(1.35rem, 2.8vw, 1.65rem)/1.25 Inter, Arial, sans-serif;
+  letter-spacing: -.035em;
+}
+.latest-body.article-content h3 {
+  color: #222;
+  font: 600 1.12rem/1.35 Inter, Arial, sans-serif;
+}
+.latest-body.article-content p { margin: 0 0 13px; }
+.latest-body.article-content blockquote {
+  background: #f7f7f7;
+  border-left: 3px solid #d5d5d5;
+}
+@media (max-width: 640px) {
+  .article-site-header { width: calc(100% - 32px); min-height: 58px; }
+  .article-nav { display: none; }
+  .article-site-header .menu-toggle { display: block; }
+  .article-main { width: calc(100% - 32px); padding-top: 14px; }
+  .article-main .article-header h1, .latest-title { font-size: clamp(1.8rem, 8vw, 2.25rem); }
+  .article-main .article-cover, .latest-cover img { aspect-ratio: 16 / 9; }
+  .latest-blog { padding: 38px 16px 48px; }
+  .article-main .article-content, .latest-body.article-content { font-size: 13px; line-height: 1.75; }
+}
+
+
+/* Keep the site's original Noto Sans font in the white article page and homepage preview */
+.article-site-header,
+.article-site-header *,
+.article-main,
+.article-main *,
+.latest-blog,
+.latest-blog *,
+.latest-title,
+.latest-body,
+.latest-body * {
+  font-family: "Noto Sans", sans-serif !important;
+}
