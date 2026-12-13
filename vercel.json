@@ -1,8 +1,15 @@
 {
+  "functions": {
+    "api/home.js": { "includeFiles": "templates/**" }
+  },
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
-    {
-      "source": "/sitemap.xml",
-      "destination": "/api/sitemap"
-    }
+    { "source": "/", "destination": "/api/home" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/blog/:slug", "destination": "/api/post?slug=:slug" },
+    { "source": "/blog.html", "has": [{ "type": "query", "key": "slug", "value": "(?<slug>.+)" }], "destination": "/api/post?slug=:slug&legacy=1" },
+    { "source": "/blog.html", "destination": "/api/post?legacy=1" }
   ]
 }
