@@ -1,0 +1,27 @@
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 Inter,system-ui,sans-serif;color:#121315;background:#fff}
+h1,h2,h3,.brand{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.2}a{color:inherit;text-decoration:none}img{max-width:100%}.hidden{display:none!important}
+.wrap{max-width:1200px;margin:auto;padding:0 24px}header.top{border-bottom:1px solid #e8e8e6;position:sticky;top:0;background:#fff;z-index:9}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}.brand{font-size:24px;font-weight:700}
+.top nav{display:flex;gap:28px}.top nav a:hover,.accent{color:#c2410c}.menu{display:none;background:none;border:0;font-size:26px;width:44px;height:44px;cursor:pointer}
+input,select{font:inherit;padding:8px 16px;border:1px solid #d6d6d3;border-radius:99px}
+.hero{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:32px}.lead{background:#121315;color:#fff;border-radius:20px;padding:40px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
+.lead h1{font-size:clamp(28px,4vw,44px);margin:14px 0}.tag{align-self:flex-start;background:#c2410c;color:#fff;border-radius:99px;padding:2px 12px;font-size:12px;font-weight:700}
+.side a{display:flex;gap:14px;padding:18px 0;border-top:1px solid #e8e8e6;font-weight:600}.side b{color:#c2410c;font-size:24px}
+.tools{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;align-items:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0}.chips button{white-space:nowrap;border:0;border-radius:99px;padding:8px 16px;background:#f5f5f3;font-weight:600;cursor:pointer}.chips .selected{background:#121315;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:36px 24px;margin:10px 0 40px}
+.thumb{display:flex;align-items:flex-end;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#ffedd5;position:relative;font-size:13px;font-weight:700}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.thumb span{position:relative;margin:14px;padding:2px 10px;border-radius:99px;background:#fffc;color:#9a3412}
+.card h3{font-size:20px;margin:14px 0 8px}.card p{margin:0;color:#57575a}.meta{font-size:13px;color:#6b6b6e}
+.pages{display:flex;gap:8px;justify-content:center;margin-bottom:40px}.pages button,.share{border:1px solid #d6d6d3;background:#fff;border-radius:99px;padding:6px 16px;cursor:pointer}.pages .page-current{background:#121315;color:#fff}
+footer{border-top:1px solid #e8e8e6;padding:28px 0;margin-top:48px;font-size:14px;color:#57575a}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}footer a{margin-left:16px}
+.article{max-width:760px;margin:32px auto;padding:0 20px;overflow-wrap:break-word}.article h1{font-size:clamp(30px,5vw,44px)}.lede{font-size:19px;color:#57575a}
+.byline{display:flex;justify-content:space-between;align-items:center;border-block:1px solid #e8e8e6;padding:14px 0;margin:24px 0}
+.cover{width:100%;border-radius:18px}.content h2{margin-top:40px}.content a{color:#c2410c;text-decoration:underline}
+.content blockquote{border-left:4px solid #c2410c;margin:28px 0;padding:4px 20px;font:500 22px/1.5 'Space Grotesk',sans-serif}
+.content img{height:auto;border-radius:12px}.content pre{overflow-x:auto;max-width:100%}.content table{display:block;overflow-x:auto;width:100%;border-collapse:collapse}.content td,.content th{border:1px solid #cbd5e1;padding:8px 12px}
+.article-video{aspect-ratio:16/9;margin:24px 0}.article-video iframe{width:100%;height:100%;border:0;border-radius:14px}
+.article-interactive-chart{height:380px!important;width:100%!important}.article-interactive-chart>p{display:none}
+.box{background:#f5f5f3;border-radius:16px;padding:22px;margin:40px 0}.more{display:grid;grid-template-columns:1fr 1fr;gap:12px}.more a{border:1px solid #e8e8e6;border-radius:14px;padding:16px;font-weight:600}
+@media(max-width:760px){.menu{display:block}.top nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:8px 24px;border-bottom:1px solid #e8e8e6}.top nav.open{display:flex}.top nav a{padding:12px 0}
+.hero,.more{grid-template-columns:1fr}.lead{padding:24px;min-height:280px}}
