@@ -7,11 +7,12 @@ export function escapeHtml(value = "") {
 }
 
 export function slugify(value = "") {
-  return String(value).toLowerCase().trim()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-")
-    .slice(0, 100) || "article";
+  return String(value).toLowerCase().normalize("NFC")
+    .replace(/[^\p{L}\p{M}\p{N}\u200c\u200d\s-]/gu, "")
+    .trim()
+    .replace(/[\s-]+/g, "-")
+    .slice(0, 100)
+    .replace(/^-+|-+$/g, "") || "article";
 }
 
 export function formatDate(value) {

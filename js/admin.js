@@ -1,7 +1,7 @@
 import { auth, db } from "./firebase.js";
 import { ADMIN_UID, escapeHtml, formatDate, plainTextFromHtml, slugify } from "./shared.js";
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { addDoc, collection, deleteDoc, doc, getDocs, orderBy, query, serverTimestamp, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { addDoc, Timestamp, collection, deleteDoc, doc, getDocs, orderBy, query, serverTimestamp, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const loginPanel = document.querySelector("#login-panel");
 const dashboard = document.querySelector("#dashboard");
@@ -12,6 +12,18 @@ const postMessage = document.querySelector("#post-message");
 const postList = document.querySelector("#admin-post-list");
 const contentEditor = document.querySelector("#post-content");
 let postsCache = [];
+let originalDate = "";
+
+function setStatus(status) {
+  document.querySelector("#post-status").value = status;
+  document.querySelector("#status-sidebar").value = status;
+  document.querySelector("#publish-button").textContent = status === "published" ? "Publish" : "Save Draft";
+}
+// Local calendar date (YYYY-MM-DD) for the date input.
+function dateInputValue(value) {
+  const d = value?.toDate ? value.toDate() : null;
+  return d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` : "";
+}
 
 function getYouTubeVideoId(url) {
   try {
@@ -34,6 +46,8 @@ function message(el, text, isError = false) {
 function resetEditor() {
   editorRange = null;
   postForm.reset();
+  setStatus("published");
+  originalDate = "";
   document.querySelector("#post-id").value = "";
   contentEditor.innerHTML = "";
   contentEditor.style.backgroundColor = document.querySelector("#editor-bg-color").value;
@@ -131,7 +145,9 @@ postList.addEventListener("click", async (event) => {
     slugInput.value = post.slug || slugify(post.title || "");
     delete slugInput.dataset.manual;
     document.querySelector("#post-category").value = post.category || "Other";
-    document.querySelector("#post-status").value = post.status || "draft";
+    setStatus(post.status || "draft");
+    originalDate = dateInputValue(post.createdAt);
+    document.querySelector("#post-date").value = originalDate;
     document.querySelector("#post-image").value = post.imageUrl || "";
     document.querySelector("#post-excerpt").value = post.excerpt || "";
     document.querySelector("#post-author").value = post.author || "";
@@ -195,22 +211,28 @@ postForm.addEventListener("submit", async (event) => {
   }
   const cleanSlug = slugify(rawSlug || title);
   document.querySelector("#post-slug").value = cleanSlug;
+  // Two posts must not share one URL.
+  let uniqueSlug = cleanSlug;
+  for (let n = 2; postsCache.some((p) => p.id !== postId && p.slug === uniqueSlug); n++) uniqueSlug = `${cleanSlug}-${n}`;
   // Firestore documents are limited to 1 MiB. Keep a margin for metadata.
   if (new Blob([contentHtml]).size > 850000) {
     message(postMessage, "Article content is too large to save. Remove or resize embedded images/graphs.", true);
     return;
   }
   const data = {
-    title, slug: cleanSlug, category, status, imageUrl, excerpt, author, authorRole, contentHtml, contentBackground,
+    title, slug: uniqueSlug, category, status, imageUrl, excerpt, author, authorRole, contentHtml, contentBackground,
     updatedAt: serverTimestamp()
   };
+  const date = document.querySelector("#post-date").value;
+  const chosenDate = date && date !== originalDate ? Timestamp.fromDate(new Date(`${date}T12:00:00`)) : null;
+  if (chosenDate) data.createdAt = chosenDate;
   message(postMessage, "Saving article…");
   try {
     if (postId) {
       await updateDoc(doc(db, "posts", postId), data);
       message(postMessage, "Article updated.");
     } else {
-      await addDoc(collection(db, "posts"), { ...data, createdAt: serverTimestamp(), authorUid: user.uid });
+      await addDoc(collection(db, "posts"), { ...data, createdAt: chosenDate || serverTimestamp(), authorUid: user.uid });
       message(postMessage, "Article saved.");
     }
     resetEditor();
@@ -223,22 +245,10 @@ postForm.addEventListener("submit", async (event) => {
 });
 
 // The redesigned editor has dedicated Draft and Publish actions.
-document.querySelector("#status-sidebar").addEventListener("change", (e) => {
-  document.querySelector("#post-status").value = e.target.value;
-  document.querySelector("#publish-button").textContent = e.target.value === "published" ? "Publish" : "Save Draft";
-});
-document.querySelector("#publish-button").addEventListener("click", () => {
-  document.querySelector("#post-status").value = "published";
-  document.querySelector("#status-sidebar").value = "published";
-});
-document.querySelector("#save-draft-button").addEventListener("click", () => {
-  document.querySelector("#post-status").value = "draft";
-  document.querySelector("#status-sidebar").value = "draft";
-});
-document.querySelector("#publish-bottom").addEventListener("click", () => {
-  document.querySelector("#post-status").value = "published";
-  document.querySelector("#status-sidebar").value = "published";
-});
+document.querySelector("#status-sidebar").addEventListener("change", (e) => setStatus(e.target.value));
+// The top button follows the selected status (its label says which).
+document.querySelector("#save-draft-button").addEventListener("click", () => setStatus("draft"));
+document.querySelector("#publish-bottom").addEventListener("click", () => setStatus("published"));
 document.querySelector("#editor-cancel").addEventListener("click", resetEditor);
 document.querySelector("#post-title").addEventListener("input", () => {
   const slugInput = document.querySelector("#post-slug");
@@ -742,6 +752,7 @@ document.querySelector("#preview-post").addEventListener("click", () => {
   preview.document.close();
 });
 
+setStatus("published");
 onAuthStateChanged(auth, (user) => {
   if (user) requireAdmin(user);
   else {
