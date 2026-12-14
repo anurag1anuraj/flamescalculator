@@ -6,13 +6,11 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin — Flames</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/admin-theme.css">
 </head>
 <body class="admin-body">
-  <header class="site-header">
-    <a class="brand" href="index.html">Flames<small class="admin-label">ADMIN</small></a>
-    <nav class="main-nav"><a href="index.html">View website ↗</a></nav>
-  </header>
+  <header class="side-bar"><strong>🔥 Flames</strong><button class="menu" id="admin-menu" aria-label="Menu" aria-expanded="false">☰</button>
+<nav id="admin-nav"><button type="button" data-view="home">Dashboard</button><button type="button" data-view="edit">New post</button><a href="/">View website</a><button id="sign-out" type="button">Sign out</button></nav></header>
 
   <main class="admin-main">
     <section id="login-panel" class="login-card">
@@ -27,7 +25,9 @@
       </form>
     </section>
 
-    <section id="dashboard" class="hidden admin-dashboard">
+    <section id="dashboard" class="hidden admin-dashboard" data-view="home">
+      <div class="home-view"><h1>Dashboard</h1><div class="stats"><div>Published<b id="stat-pub">0</b></div><div>Drafts<b id="stat-draft">0</b></div><div>Total<b id="post-count">0</b></div></div>
+      <div class="panel"><h2>Your posts</h2><div id="admin-post-list" class="admin-post-list"><p class="muted">Loading your articles…</p></div></div></div>
       <div class="article-editor-topbar">
         <div class="editor-top-left"><button id="reset-editor" class="editor-close" type="button" aria-label="Clear editor">×</button><span id="editor-heading">Article Page</span></div>
         <div class="editor-top-actions"><button class="button button-light" type="button" id="editor-cancel">Cancel</button><button class="button button-dark" type="submit" form="post-form" id="publish-button">Publish</button></div>
@@ -51,14 +51,14 @@
               <button type="button" data-command="justifyCenter" title="Align center">↔</button>
               <button type="button" data-command="justifyRight" title="Align right">⇥</button>
               <button type="button" data-command="justifyFull" title="Justify">☰</button>
-              <button type="button" id="insert-link" title="Insert link">🔗</button>
+              <button type="button" id="insert-link" title="Insert link">🔗 Link</button>
               <button type="button" id="insert-quote" title="Quote">❝</button>
               <button type="button" id="insert-code" title="Code block">&lt;/&gt;</button>
               <button type="button" id="insert-image" title="Insert image">▧</button>
               <button type="button" data-command="insertUnorderedList" title="Bulleted list">☷</button>
               <button type="button" data-command="insertOrderedList" title="Numbered list">1.</button>
-              <button type="button" id="insert-youtube" title="YouTube">▶</button>
-              <button type="button" id="insert-table" title="Table">▦</button>
+              <button type="button" id="insert-youtube" title="YouTube">▶ YouTube</button>
+              <button type="button" id="insert-table" title="Table">▦ Table</button>
               <button type="button" id="insert-graph" title="Insert graph">📊 Graph</button>
               <label class="toolbar-color" title="Selected text color">Text <input id="selected-text-color" type="color" value="#222222" aria-label="Selected text color"></label>
               <label class="toolbar-color" title="Selected text background color">Text BG <input id="selected-text-bg" type="color" value="#fff176" aria-label="Selected text background color"></label>
@@ -84,9 +84,8 @@
           <label>Cover Image <span class="field-muted">(Cover image URL)</span><input id="post-image" type="url" placeholder="https://example.com/cover.jpg"></label>
           <div class="cover-preview" id="cover-preview"><span>▧</span><small>Cover image preview</small></div>
           <label>Status<select id="status-sidebar"><option value="draft">Draft</option><option value="published">Published</option></select></label>
-          <div class="section-heading article-list-heading"><h2>Your articles</h2><span id="post-count" class="count-pill">0</span></div>
-          <div id="admin-post-list" class="admin-post-list"><p class="muted">Loading your articles…</p></div>
-          <button id="sign-out" class="button button-light signout-sidebar" type="button">Sign out</button>
+          
+          
         </aside>
       </div>
     </section>

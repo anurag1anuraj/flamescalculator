@@ -1,76 +1,40 @@
-import { db } from "./firebase.js";
-import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { escapeHtml, formatDate, setupMenu } from "./shared.js";
-
-const grid = document.querySelector("#posts-grid");
-const empty = document.querySelector("#empty-state");
-const clearFilter = document.querySelector("#clear-filter");
-const searchInput = document.querySelector("#site-search");
-const sortSelect = document.querySelector("#sort-posts");
-const countLabel = document.querySelector("#results-count");
-const pagination = document.querySelector("#pagination");
-const pageSize = 9;
-let allPosts = [], activeCategory = "All", currentPage = 1, searchTerm = "";
-document.querySelector("#year").textContent = new Date().getFullYear();
-setupMenu();
-
-function postUrl(post) { return `/blog/${encodeURIComponent(post.slug || post.id)}`; }
-function imageMarkup(post) {
-  return post.imageUrl
-    ? `<img src="${escapeHtml(post.imageUrl)}" alt="${escapeHtml(post.title)}" loading="lazy" onerror="this.parentElement.classList.add('no-image');this.remove()">`
-    : `<div class="card-image-fallback"><span>FLAMES</span><i>↗</i></div>`;
-}
-function dateValue(post) { return post.createdAt?.toMillis ? post.createdAt.toMillis() : new Date(post.createdAt || 0).getTime(); }
-function getFilteredPosts() {
-  let posts = [...allPosts];
-  if (activeCategory !== "All") posts = posts.filter(p => (p.category || "Article").toLowerCase() === activeCategory.toLowerCase());
-  if (searchTerm) posts = posts.filter(p => `${p.title || ""} ${p.excerpt || ""} ${p.category || ""} ${p.content || ""}`.toLowerCase().includes(searchTerm));
-  if (sortSelect.value === "oldest") posts.sort((a,b) => dateValue(a)-dateValue(b));
-  else if (sortSelect.value === "title") posts.sort((a,b) => (a.title||"").localeCompare(b.title||""));
-  else posts.sort((a,b) => dateValue(b)-dateValue(a));
-  return posts;
-}
-function renderPagination(total) {
-  pagination.innerHTML = ""; const pages = Math.ceil(total / pageSize);
-  if (pages <= 1) return;
-  const add = (label, page, disabled = false, active = false) => {
-    const b = document.createElement("button"); b.textContent = label; b.disabled = disabled; if(active) b.className = "page-current";
-    b.addEventListener("click", () => { currentPage = page; render(); document.querySelector("#blog").scrollIntoView({behavior:"smooth", block:"start"}); }); pagination.appendChild(b);
-  };
-  add("←", currentPage-1, currentPage===1);
-  for(let p=1;p<=pages;p++) add(String(p),p,false,p===currentPage);
-  add("→",currentPage+1,currentPage===pages);
-}
+const $ = (s) => document.querySelector(s);
+let posts = [];
+try { posts = JSON.parse($("#data").textContent); } catch (_) {} // empty when the server did not render the page
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+let category = new URLSearchParams(location.search).get("category") || "All", page = 1;
 function render() {
-  const posts = getFilteredPosts(); const pages = Math.max(1,Math.ceil(posts.length/pageSize)); currentPage = Math.min(currentPage,pages);
-  const visible = posts.slice((currentPage-1)*pageSize,currentPage*pageSize);
-  grid.innerHTML = ""; empty.classList.toggle("hidden", posts.length > 0); grid.classList.toggle("hidden", posts.length === 0);
-  countLabel.textContent = `${posts.length} ${posts.length === 1 ? "story" : "stories"}${activeCategory !== "All" ? ` in ${activeCategory}` : " to explore"}`;
-  clearFilter.classList.toggle("hidden", activeCategory === "All" && !searchTerm);
-  visible.forEach((post,index) => {
-    const card = document.createElement("article"); card.className = "article-card";
-    card.innerHTML = `<a class="article-image" href="${postUrl(post)}">${imageMarkup(post)}<span class="image-category">${escapeHtml(post.category || "Article")}</span><span class="image-arrow">↗</span></a><div class="article-card-body"><div class="article-meta"><time>${escapeHtml(formatDate(post.createdAt))}</time><span>•</span><span>${escapeHtml(post.readTime || "5 min read")}</span></div><h3><a href="${postUrl(post)}">${escapeHtml(post.title || "Untitled article")}</a></h3><p>${escapeHtml(post.excerpt || "Explore this story on Flames.")}</p><a class="author-link" href="${postUrl(post)}"><span class="author-avatar">${escapeHtml((post.author || "L").trim().charAt(0).toUpperCase())}</span><span>${escapeHtml(post.author || "Flames Editorial")}</span><span class="author-arrow">↗</span></a></div>`;
-    grid.appendChild(card);
-  });
-  renderPagination(posts.length);
+  const term = $("#site-search").value.trim().toLowerCase();
+  const list = posts.filter((p) => (category === "All" || p.category.toLowerCase() === category.toLowerCase()) && `${p.title} ${p.excerpt} ${p.category}`.toLowerCase().includes(term));
+  const pages = Math.ceil(list.length / 9);
+  $("#posts-grid").innerHTML = list.slice((page - 1) * 9, page * 9).map((p) => `<article class="card"><a class="thumb" href="${p.url}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async">` : ""}<span>${esc(p.category)}</span></a><h3><a href="${p.url}">${esc(p.title)}</a></h3><p>${esc(p.excerpt)}</p><div class="meta">${esc(p.date)} · ${p.read}</div></article>`).join("");
+  $("#empty-state").classList.toggle("hidden", list.length > 0);
+  $("#pagination").innerHTML = pages > 1 ? Array.from({ length: pages }, (_, i) => `<button data-page="${i + 1}"${i + 1 === page ? ' class="page-current"' : ""}>${i + 1}</button>`).join("") : "";
+  document.querySelectorAll("[data-category]").forEach((b) => b.classList.toggle("selected", b.dataset.category === category));
 }
-function setCategory(category) {
-  activeCategory = category; currentPage = 1;
-  document.querySelectorAll("[data-category]").forEach(b => b.classList.toggle("selected", b.dataset.category === category));
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-category],[data-page]");
+  if (!b) return;
+  if (b.dataset.category) { category = b.dataset.category; page = 1; } else page = Number(b.dataset.page);
+  render();
+});
+$(".menu").addEventListener("click", (e) => e.currentTarget.setAttribute("aria-expanded", $("#nav").classList.toggle("open")));
+$("#site-search").addEventListener("input", () => { page = 1; render(); });
+// Without the Vercel function (local preview), read published posts straight from Firestore.
+async function loadDirect() {
+  const res = await fetch("https://firestore.googleapis.com/v1/projects/blog-54a4a/databases/(default)/documents:runQuery?key=AIzaSyB3WvgnibJ-gZOmTvw8XMBEDrg14naKsOs", {
+    method: "POST", body: JSON.stringify({ structuredQuery: { from: [{ collectionId: "posts" }],
+      where: { fieldFilter: { field: { fieldPath: "status" }, op: "EQUAL", value: { stringValue: "published" } } } } }) });
+  if (!res.ok) throw new Error(res.status);
+  posts = (await res.json()).filter((r) => r.document).map(({ document: d }) => {
+    const v = (k) => d.fields[k]?.stringValue || "";
+    const when = new Date(d.fields.createdAt?.timestampValue || 0);
+    const words = v("contentHtml").replace(/<[^>]*>/g, " ").split(/\s+/).length;
+    return { url: `/blog/${encodeURIComponent(v("slug") || d.name.split("/").pop())}`, title: v("title") || "Untitled", excerpt: v("excerpt"),
+      category: v("category") || "Article", image: v("imageUrl"), date: when.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+      time: when.getTime(), read: `${Math.max(1, Math.ceil(words / 220))} min read` };
+  }).sort((a, b) => b.time - a.time);
   render();
 }
-document.querySelectorAll("[data-category]").forEach(b => b.addEventListener("click", () => setCategory(b.dataset.category)));
-document.querySelectorAll("[data-nav-category]").forEach(a => a.addEventListener("click", () => setCategory(a.dataset.navCategory)));
-document.querySelectorAll("[data-topic]").forEach(a => a.addEventListener("click", () => setCategory(a.dataset.topic)));
-searchInput.addEventListener("input", () => { searchTerm = searchInput.value.trim().toLowerCase(); currentPage = 1; render(); });
-sortSelect.addEventListener("change", () => { currentPage = 1; render(); });
-clearFilter.addEventListener("click", () => { searchInput.value = ""; searchTerm = ""; setCategory("All"); });
-try {
-  const postsQuery = query(collection(db, "posts"), where("status", "==", "published"));
-  const snapshot = await getDocs(postsQuery);
-  allPosts = snapshot.docs.map(doc => ({id:doc.id,...doc.data()}));
-  allPosts.sort((a,b)=>dateValue(b)-dateValue(a));
-  render();
-} catch(error) {
-  console.error("Flames articles failed to load:",error);
-}
+if (posts.length) render();
+else loadDirect().catch((e) => { console.error(e); $("#empty-state").textContent = "Posts could not be loaded. Please refresh."; $("#empty-state").classList.remove("hidden"); });

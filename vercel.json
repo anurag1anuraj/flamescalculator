@@ -1,15 +1,63 @@
 {
   "functions": {
-    "api/home.js": { "includeFiles": "templates/**" }
+    "api/home.js": {
+      "includeFiles": "templates/**"
+    }
   },
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true }
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/", "destination": "/api/home" },
-    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/blog/:slug", "destination": "/api/post?slug=:slug" },
-    { "source": "/blog.html", "has": [{ "type": "query", "key": "slug", "value": "(?<slug>.+)" }], "destination": "/api/post?slug=:slug&legacy=1" },
-    { "source": "/blog.html", "destination": "/api/post?legacy=1" }
+    {
+      "source": "/",
+      "destination": "/api/home"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/post?slug=:slug"
+    },
+    {
+      "source": "/blog.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "(?<slug>.+)"
+        }
+      ],
+      "destination": "/api/post?slug=:slug&legacy=1"
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/api/post?legacy=1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(css|js)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/favicon.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
   ]
 }

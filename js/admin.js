@@ -90,7 +90,16 @@ async function loadPosts() {
     console.error(error);
   }
 }
+function showView(name) {
+  dashboard.dataset.view = name;
+  document.querySelector("#admin-nav").classList.remove("open");
+}
+document.querySelectorAll("button[data-view]").forEach((b) => b.addEventListener("click", () => { if (b.dataset.view === "edit") resetEditor(); showView(b.dataset.view); }));
+document.querySelector("#admin-menu").addEventListener("click", (e) => e.currentTarget.setAttribute("aria-expanded", document.querySelector("#admin-nav").classList.toggle("open")));
 function renderAdminPosts() {
+  const published = postsCache.filter((p) => p.status === "published").length;
+  document.querySelector("#stat-pub").textContent = published;
+  document.querySelector("#stat-draft").textContent = postsCache.length - published;
   postList.innerHTML = "";
   if (!postsCache.length) {
     postList.innerHTML = '<p class="muted">No articles yet. Write your first one using the editor.</p>';
@@ -115,6 +124,7 @@ postList.addEventListener("click", async (event) => {
   const post = postsCache.find((item) => item.id === button.dataset.id);
   if (!post) return;
   if (button.dataset.action === "edit") {
+    showView("edit");
     document.querySelector("#post-id").value = post.id;
     document.querySelector("#post-title").value = post.title || "";
     const slugInput = document.querySelector("#post-slug");
@@ -718,7 +728,7 @@ document.querySelector("#preview-post").addEventListener("click", () => {
   const title = document.querySelector("#post-title").value.trim() || "Article preview";
   const excerpt = document.querySelector("#post-excerpt").value.trim();
   const content = contentEditor.innerHTML || "<p>Start writing to preview your article.</p>";
-  const preview = window.open("", "_blank", "noopener,noreferrer");
+  const preview = window.open("", "_blank");
   if (!preview) {
     message(postMessage, "Your browser blocked the preview window. Allow pop-ups and try again.", true);
     return;

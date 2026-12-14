@@ -31,9 +31,11 @@ module.exports = async (req, res) => {
       res.setHeader("Cache-Control", "public, s-maxage=60");
       return res.end(notFoundPage());
     }
+    const latest = await db.collection("posts").where("status", "==", "published").select("title", "slug").limit(3).get();
+    const more = latest.docs.map((d) => ({ id: d.id, ...d.data() })).filter((p) => p.id !== post.id).slice(0, 2);
     res.statusCode = 200;
     res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
-    return res.end(articlePage(post));
+    return res.end(articlePage(post, more));
   } catch (error) {
     console.error("Article render failed:", error);
     res.statusCode = 500;
